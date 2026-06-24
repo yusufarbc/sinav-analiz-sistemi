@@ -2169,7 +2169,7 @@
 
       let baslangicSutun = 0;
       if (hedefInput.classList.contains('og-numara-girdi')) baslangicSutun = 1;
-      else if (hedefInput.classList.contains('puan-girdi-hucre')) {
+      else if (hedefInput.dataset.soruId) {
         const soruIndeksi = sorular.findIndex((s) => s.id === hedefInput.dataset.soruId);
         baslangicSutun = 2 + Math.max(soruIndeksi, 0);
       }
