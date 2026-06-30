@@ -530,6 +530,16 @@
   .puan-tablo-arac-cubugu { display: flex; align-items: center; gap: var(--bosluk-3); margin-bottom: var(--bosluk-4); flex-wrap: wrap; }
   #ogrenci-tablo-alani { overflow-x: auto; }
 
+  .toplu-ekle-metin {
+    width: 100%;
+    font-family: var(--yazi-mono);
+    font-size: var(--boyut-sm);
+    resize: vertical;
+    min-height: 160px;
+  }
+  .toplu-ekle-altbar { display: flex; align-items: center; gap: var(--bosluk-3); margin-top: var(--bosluk-3); flex-wrap: wrap; }
+  .toplu-ekle-sayac { margin-left: auto; }
+
   .puan-tablosu { border-collapse: collapse; width: 100%; font-size: var(--boyut-sm); }
   .puan-tablosu th, .puan-tablosu td {
     border: 1px solid var(--renk-kenar-acik);
@@ -880,6 +890,9 @@
                 </div>
 
                 <div class="form-aksiyonlar" style="border-top:none;padding:var(--bosluk-4) 0 0;">
+                  <button type="button" class="btn-ikincil" id="btn-kazanim-toplu-ac">
+                    <i class="ti ti-clipboard-list"></i> Toplu Ekle
+                  </button>
                   <div style="flex:1"></div>
                   <button type="button" class="btn-ikincil" id="btn-kazanim-vazgec" style="display:none">Vazgeç</button>
                   <button type="submit" class="btn-birincil" id="btn-kazanim-ekle">
@@ -887,6 +900,24 @@
                   </button>
                 </div>
               </form>
+            </div>
+
+            <div class="form-grup-kart" id="kazanim-toplu-panel" style="display:none">
+              <div class="form-grup-baslik"><i class="ti ti-clipboard-list" style="margin-right:6px"></i>Toplu Kazanım Ekle</div>
+              <p class="alan-yardim" style="margin-bottom:var(--bosluk-3);display:block">
+                Excel'den kopyalayıp yapıştırın. Her satır = bir kazanım.<br>
+                Sütun sırası: <strong>Ünite Adı · Kazanım Metni</strong> · Alt Konu · Kod · Ağırlık (1-5). İlk iki sütun zorunludur.
+              </p>
+              <textarea id="kazanim-toplu-metin" class="form-girdi toplu-ekle-metin" rows="8"
+                placeholder="Hücre Bölünmesi&#9;Mitoz bölünmenin evrelerini açıklar.&#10;Hücre Bölünmesi&#9;Mayoz bölünmenin özelliklerini karşılaştırır.&#9;Mayoz&#9;F.9.2.2&#9;2"
+                spellcheck="false"></textarea>
+              <div class="toplu-ekle-altbar">
+                <button type="button" class="btn-birincil" id="btn-kazanim-toplu-isle">
+                  <i class="ti ti-check"></i> Kazanımları Ekle
+                </button>
+                <button type="button" class="btn-ikincil" id="btn-kazanim-toplu-iptal">İptal</button>
+                <span class="alan-yardim toplu-ekle-sayac" id="kazanim-toplu-sayac"></span>
+              </div>
             </div>
 
             <div class="form-grup-kart" id="kazanim-bos-durum">
@@ -960,6 +991,9 @@
 
                 <div class="form-aksiyonlar" style="border-top:none;padding:var(--bosluk-4) 0 0;">
                   <span class="adim-sayaci" id="soru-puan-toplami"></span>
+                  <button type="button" class="btn-ikincil" id="btn-soru-toplu-ac">
+                    <i class="ti ti-clipboard-list"></i> Toplu Ekle
+                  </button>
                   <div style="flex:1"></div>
                   <button type="button" class="btn-ikincil" id="btn-soru-vazgec" style="display:none">Vazgeç</button>
                   <button type="submit" class="btn-birincil" id="btn-soru-ekle">
@@ -967,6 +1001,24 @@
                   </button>
                 </div>
               </form>
+            </div>
+
+            <div class="form-grup-kart" id="soru-toplu-panel" style="display:none">
+              <div class="form-grup-baslik"><i class="ti ti-clipboard-list" style="margin-right:6px"></i>Toplu Soru Ekle</div>
+              <p class="alan-yardim" style="margin-bottom:var(--bosluk-3);display:block">
+                Excel'den kopyalayıp yapıştırın. Her satır = bir soru. Soru numaraları otomatik atanır.<br>
+                Sütun sırası: <strong>Puan</strong> · Zorluk (Kolay/Orta/Zor) · Tür (Çoktan Seçmeli / Açık Uçlu / Kısa Cevap / Doğru-Yanlış). Yalnızca <strong>Puan</strong> zorunludur.
+              </p>
+              <textarea id="soru-toplu-metin" class="form-girdi toplu-ekle-metin" rows="8"
+                placeholder="4&#10;4&#9;Zor&#10;5&#9;Orta&#9;Açık Uçlu&#10;3"
+                spellcheck="false"></textarea>
+              <div class="toplu-ekle-altbar">
+                <button type="button" class="btn-birincil" id="btn-soru-toplu-isle">
+                  <i class="ti ti-check"></i> Soruları Ekle
+                </button>
+                <button type="button" class="btn-ikincil" id="btn-soru-toplu-iptal">İptal</button>
+                <span class="alan-yardim toplu-ekle-sayac" id="soru-toplu-sayac"></span>
+              </div>
             </div>
 
             <div class="form-grup-kart" id="soru-bos-durum">
@@ -1003,9 +1055,14 @@
                   Bir öğrenci ekleyerek puan tablosunu oluşturmaya başlayın,
                   veya Excel/Sheets'ten kopyaladığınız tabloyu doğrudan yapıştırın.
                 </p>
-                <button type="button" class="btn-birincil" id="btn-ogrenci-ekle-bos">
-                  <i class="ti ti-plus"></i> İlk Öğrenciyi Ekle
-                </button>
+                <div style="display:flex;gap:var(--bosluk-3);flex-wrap:wrap;justify-content:center">
+                  <button type="button" class="btn-birincil" id="btn-ogrenci-ekle-bos">
+                    <i class="ti ti-plus"></i> Tek Tek Ekle
+                  </button>
+                  <button type="button" class="btn-ikincil" id="btn-toplu-ekle-bos">
+                    <i class="ti ti-clipboard-list"></i> Toplu Yapıştır
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1017,12 +1074,37 @@
                 <button type="button" class="btn-ikincil" id="btn-csv-ice-aktar">
                   <i class="ti ti-file-upload"></i> CSV İçe Aktar
                 </button>
+                <button type="button" class="btn-ikincil" id="btn-toplu-ekle">
+                  <i class="ti ti-clipboard-list"></i> Toplu Ekle
+                </button>
                 <span class="alan-yardim" style="margin:0 0 0 auto;">İpucu: Excel/Sheets'ten kopyalayıp herhangi bir hücreye <strong>Ctrl+V</strong> ile yapıştırabilirsiniz.</span>
               </div>
               <div id="ogrenci-tablo-alani"></div>
             </div>
 
             <input type="file" id="girdi-csv-dosya" accept=".csv,text/csv" hidden>
+
+            <div class="form-grup-kart toplu-ekle-panel" id="toplu-ekle-panel" style="display:none">
+              <div class="form-grup-baslik"><i class="ti ti-clipboard-list" style="margin-right:6px"></i>Toplu Öğrenci Ekle</div>
+              <p class="alan-yardim" style="margin-bottom:var(--bosluk-3);display:block">
+                Excel'den kopyalayıp aşağıya yapıştırın. Her satır = bir öğrenci.
+                Sütun sırası: <strong>Ad Soyad</strong> · Numara (opsiyonel) · S1 S2 … (opsiyonel).
+                Yalnızca <strong>Ad Soyad</strong> zorunludur.
+              </p>
+              <textarea id="toplu-ekle-metin" class="form-girdi toplu-ekle-metin"
+                rows="10"
+                placeholder="Ahmet Yılmaz&#10;Fatma Demir&#9;12345&#10;Mehmet Kaya&#9;12346&#9;10&#9;8&#9;7"
+                spellcheck="false"></textarea>
+              <div class="toplu-ekle-altbar">
+                <button type="button" class="btn-birincil" id="btn-toplu-ekle-isle">
+                  <i class="ti ti-check"></i> Öğrencileri Ekle
+                </button>
+                <button type="button" class="btn-ikincil" id="btn-toplu-ekle-iptal">
+                  İptal
+                </button>
+                <span class="alan-yardim toplu-ekle-sayac" id="toplu-ekle-sayac"></span>
+              </div>
+            </div>
 
             <div class="form-aksiyonlar">
               <button type="button" class="btn-ikincil" id="btn-adim4-geri">
@@ -1599,6 +1681,13 @@
         this.ekle();
       });
       document.getElementById('btn-kazanim-vazgec').addEventListener('click', () => this.vazgec());
+      document.getElementById('btn-kazanim-toplu-ac').addEventListener('click', () => this.topluEklePanelAc());
+      document.getElementById('btn-kazanim-toplu-isle').addEventListener('click', () => this.topluEkleIsle());
+      document.getElementById('btn-kazanim-toplu-iptal').addEventListener('click', () => this.topluEklePanelKapat());
+      document.getElementById('kazanim-toplu-metin').addEventListener('input', () => {
+        const n = document.getElementById('kazanim-toplu-metin').value.split(/\r?\n/).filter((s) => s.trim()).length;
+        document.getElementById('kazanim-toplu-sayac').textContent = n > 0 ? `${n} satır` : '';
+      });
       document.getElementById('btn-adim2-geri').addEventListener('click', () => AdimYonetimi.git('giris-okul-ders'));
       document.getElementById('btn-kazanim-devam').addEventListener('click', () => AdimYonetimi.git('sorular'));
       this.render();
@@ -1680,6 +1769,51 @@
       VeriYonetimi.kaydet();
       this.render();
       BildirimModulu.uyari('Kazanım silindi.');
+    },
+
+    topluEklePanelAc() {
+      document.getElementById('kazanim-toplu-panel').style.display = 'block';
+      document.getElementById('kazanim-toplu-metin').focus();
+    },
+
+    topluEklePanelKapat() {
+      document.getElementById('kazanim-toplu-panel').style.display = 'none';
+      document.getElementById('kazanim-toplu-metin').value = '';
+      document.getElementById('kazanim-toplu-sayac').textContent = '';
+    },
+
+    topluEkleIsle() {
+      const metin = document.getElementById('kazanim-toplu-metin').value;
+      const satirlar = metin.split(/\r?\n/).filter((s) => s.trim().length > 0);
+      if (satirlar.length === 0) { BildirimModulu.uyari('Lütfen kazanım listesi girin.'); return; }
+
+      let eklenenSayisi = 0;
+      satirlar.forEach((satir) => {
+        const hucreler = satir.includes('\t')
+          ? satir.split('\t').map((h) => h.trim())
+          : satir.split(',').map((h) => h.trim());
+        const unite = hucreler[0] || '';
+        const baslik = hucreler[1] || '';
+        if (!unite || !baslik) return;
+        UYGULAMA.aktifSinav.kazanimlar.push({
+          id: `kazanim-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          unite,
+          baslik,
+          altKonu: hucreler[2] || '',
+          kod: hucreler[3] || '',
+          agirlik: parseInt(hucreler[4], 10) || 1,
+        });
+        eklenenSayisi++;
+      });
+
+      if (eklenenSayisi === 0) {
+        BildirimModulu.uyari('Geçerli kazanım bulunamadı. İlk iki sütun (Ünite, Kazanım Metni) zorunludur.');
+        return;
+      }
+      VeriYonetimi.kaydet();
+      this.topluEklePanelKapat();
+      this.render();
+      BildirimModulu.basari(`${eklenenSayisi} kazanım eklendi.`);
     },
 
     render() {
@@ -1794,6 +1928,13 @@
         this.ekle();
       });
       document.getElementById('btn-soru-vazgec').addEventListener('click', () => this.vazgec());
+      document.getElementById('btn-soru-toplu-ac').addEventListener('click', () => this.topluEklePanelAc());
+      document.getElementById('btn-soru-toplu-isle').addEventListener('click', () => this.topluEkleIsle());
+      document.getElementById('btn-soru-toplu-iptal').addEventListener('click', () => this.topluEklePanelKapat());
+      document.getElementById('soru-toplu-metin').addEventListener('input', () => {
+        const n = document.getElementById('soru-toplu-metin').value.split(/\r?\n/).filter((s) => s.trim()).length;
+        document.getElementById('soru-toplu-sayac').textContent = n > 0 ? `${n} satır` : '';
+      });
       document.getElementById('btn-adim3-geri').addEventListener('click', () => AdimYonetimi.git('kazanimlar'));
       document.getElementById('btn-soru-devam').addEventListener('click', () => AdimYonetimi.git('ogrenci-puanlari'));
       this.render();
@@ -1923,6 +2064,60 @@
       VeriYonetimi.kaydet();
       this.render();
       BildirimModulu.uyari('Soru silindi.');
+    },
+
+    topluEklePanelAc() {
+      document.getElementById('soru-toplu-panel').style.display = 'block';
+      document.getElementById('soru-toplu-metin').focus();
+    },
+
+    topluEklePanelKapat() {
+      document.getElementById('soru-toplu-panel').style.display = 'none';
+      document.getElementById('soru-toplu-metin').value = '';
+      document.getElementById('soru-toplu-sayac').textContent = '';
+    },
+
+    topluEkleIsle() {
+      const metin = document.getElementById('soru-toplu-metin').value;
+      const satirlar = metin.split(/\r?\n/).filter((s) => s.trim().length > 0);
+      if (satirlar.length === 0) { BildirimModulu.uyari('Lütfen soru listesi girin.'); return; }
+
+      const sorular = UYGULAMA.aktifSinav.sorular;
+      let maxNo = sorular.reduce((m, s) => Math.max(m, s.no || 0), 0);
+      const gecerliZorluklar = ['Kolay', 'Orta', 'Zor'];
+      const gecerliTurler = ['Çoktan Seçmeli', 'Açık Uçlu', 'Kısa Cevap', 'Doğru-Yanlış'];
+      let eklenenSayisi = 0;
+
+      satirlar.forEach((satir) => {
+        const hucreler = satir.includes('\t')
+          ? satir.split('\t').map((h) => h.trim())
+          : satir.split(',').map((h) => h.trim());
+        const puan = parseFloat((hucreler[0] || '').replace(',', '.'));
+        if (!Number.isFinite(puan) || puan <= 0) return;
+        const zorlukHam = hucreler[1] || '';
+        const zorluk = gecerliZorluklar.find((z) => z.toLowerCase() === zorlukHam.toLowerCase()) || 'Orta';
+        const turHam = hucreler[2] || '';
+        const tur = gecerliTurler.find((t) => t.toLowerCase() === turHam.toLowerCase()) || 'Çoktan Seçmeli';
+        maxNo++;
+        sorular.push({
+          id: `soru-${Date.now()}-${maxNo}-${Math.random().toString(36).slice(2, 5)}`,
+          no: maxNo,
+          puan,
+          zorluk,
+          tur,
+          kazanimIdleri: [],
+        });
+        eklenenSayisi++;
+      });
+
+      if (eklenenSayisi === 0) {
+        BildirimModulu.uyari('Geçerli soru bulunamadı. İlk sütun geçerli bir puan olmalıdır.');
+        return;
+      }
+      VeriYonetimi.kaydet();
+      this.topluEklePanelKapat();
+      this.render();
+      BildirimModulu.basari(`${eklenenSayisi} soru eklendi.`);
     },
 
     siraDegistir(id, yon) {
@@ -2061,6 +2256,11 @@
     baslat() {
       document.getElementById('btn-ogrenci-ekle').addEventListener('click', () => this.ekle());
       document.getElementById('btn-ogrenci-ekle-bos').addEventListener('click', () => this.ekle());
+      document.getElementById('btn-toplu-ekle').addEventListener('click', () => this.topluEklePanelAc());
+      document.getElementById('btn-toplu-ekle-bos').addEventListener('click', () => this.topluEklePanelAc());
+      document.getElementById('btn-toplu-ekle-isle').addEventListener('click', () => this.topluEkleIsle());
+      document.getElementById('btn-toplu-ekle-iptal').addEventListener('click', () => this.topluEklePanelKapat());
+      document.getElementById('toplu-ekle-metin').addEventListener('input', () => this.topluEkleSayacGuncelle());
       document.getElementById('btn-adim4-geri').addEventListener('click', () => AdimYonetimi.git('sorular'));
       document.getElementById('btn-ogrenci-devam').addEventListener('click', () => AdimYonetimi.git('analiz'));
 
@@ -2118,6 +2318,75 @@
         rozet.textContent = `%${Math.round(yuzde)}`;
         yuzdeHucre.appendChild(rozet);
       }
+    },
+
+    topluEklePanelAc() {
+      document.getElementById('toplu-ekle-panel').style.display = 'block';
+      const metin = document.getElementById('toplu-ekle-metin');
+      metin.focus();
+      this.topluEkleSayacGuncelle();
+    },
+
+    topluEklePanelKapat() {
+      document.getElementById('toplu-ekle-panel').style.display = 'none';
+      document.getElementById('toplu-ekle-metin').value = '';
+      document.getElementById('toplu-ekle-sayac').textContent = '';
+    },
+
+    topluEkleSayacGuncelle() {
+      const metin = document.getElementById('toplu-ekle-metin').value;
+      const sayac = document.getElementById('toplu-ekle-sayac');
+      const gecerliSatirlar = metin.split(/\r?\n/).filter((s) => s.trim().length > 0);
+      sayac.textContent = gecerliSatirlar.length > 0 ? `${gecerliSatirlar.length} satır` : '';
+    },
+
+    topluEkleIsle() {
+      const metin = document.getElementById('toplu-ekle-metin').value;
+      const satirlar = metin.split(/\r?\n/).filter((s) => s.trim().length > 0);
+      if (satirlar.length === 0) {
+        BildirimModulu.uyari('Lütfen öğrenci listesi girin.');
+        return;
+      }
+
+      const sorular = UYGULAMA.aktifSinav.sorular;
+      let eklenenSayisi = 0;
+
+      satirlar.forEach((satir, i) => {
+        const hucreler = satir.includes('\t')
+          ? satir.split('\t').map((h) => h.trim())
+          : satir.split(',').map((h) => h.trim());
+
+        const ad = hucreler[0] || '';
+        if (!ad) return;
+
+        const numara = hucreler[1] || '';
+        const puanlar = {};
+        sorular.forEach((s, j) => {
+          const ham = hucreler[2 + j];
+          if (ham !== undefined && ham !== '') {
+            const sayi = parseFloat(ham.replace(',', '.'));
+            if (!isNaN(sayi)) puanlar[s.id] = sayi;
+          }
+        });
+
+        UYGULAMA.aktifSinav.ogrenciler.push({
+          id: `ogrenci-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+          ad,
+          numara,
+          puanlar,
+        });
+        eklenenSayisi++;
+      });
+
+      if (eklenenSayisi === 0) {
+        BildirimModulu.uyari('Geçerli öğrenci bulunamadı. İlk sütun ad olmalıdır.');
+        return;
+      }
+
+      VeriYonetimi.kaydet();
+      this.topluEklePanelKapat();
+      this.render();
+      BildirimModulu.basari(`${eklenenSayisi} öğrenci eklendi.`);
     },
 
     csvIceAktar(dosya) {
